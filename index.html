@@ -30,7 +30,7 @@
       <p>A simple space dedicated to the art of deduction. Whether you're a seasoned problem-solver or just looking to wake up your brain, jump in and test your wits</p>
       <button onclick="aboutYou();">Let's get started!</button>
     </div>
-    <div class="container" id="Personal data">
+    <div class="Data" id="Personal data">
       <div class="form-container">
         <h4 class="text-center mb-4">About you</h4>
         <h6 class="text-center mb-4">Please be truthfull</h6>
@@ -124,7 +124,7 @@
       });
       function aboutYou() {
         document.getElementById("welcomescreen").style.display = "none";
-        document.getElementByClassName("form-container").style.display = "block";
+        document.querySelector('.Data').style.display = "block";
       };
       function playSound() {
       const audio = document.getElementById("myAudio");
