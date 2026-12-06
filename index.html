@@ -14,14 +14,16 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@7.12.15/dist/sweetalert2.all.min.js"></script>
     <style>
       .form-container {
-        max-width: 500px;
-        margin: auto;
-        margin-top: 50px;
-        padding: 20px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-        background-color: #fff;
-        display: none;
-      }
+  max-width: 500px;
+  margin: 50px auto 0;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+
+#personal-data {
+  display: none;
+}
     </style>
   </head>
   <body class="bg-light">
@@ -30,7 +32,7 @@
       <p>A simple space dedicated to the art of deduction. Whether you're a seasoned problem-solver or just looking to wake up your brain, jump in and test your wits</p>
       <button onclick="aboutYou();">Let's get started!</button>
     </div>
-    <div class="Data" id="Personal data">
+    <div id="personal-data">
       <div class="form-container">
         <h4 class="text-center mb-4">About you</h4>
         <h6 class="text-center mb-4">Please be truthfull</h6>
@@ -124,8 +126,7 @@
       });
       function aboutYou() {
         document.getElementById("welcomescreen").style.display = "none";
-        document.querySelector('.Data').style.display = "block";
-        document.querySelector('.form-container').style.display = "block";
+        document.getElementById("personal-data").style.display = "none";
       };
       function playSound() {
       const audio = document.getElementById("myAudio");
