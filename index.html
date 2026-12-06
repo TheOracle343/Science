@@ -20,10 +20,6 @@
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   background-color: #fff;
 }
-
-#personal-data {
-  display: none;
-}
     </style>
   </head>
   <body class="bg-light">
@@ -32,7 +28,7 @@
       <p>A simple space dedicated to the art of deduction. Whether you're a seasoned problem-solver or just looking to wake up your brain, jump in and test your wits</p>
       <button onclick="aboutYou();">Let's get started!</button>
     </div>
-    <div id="personal-data">
+    <div id="personal-data" style="display: none;">
       <div class="form-container">
         <h4 class="text-center mb-4">About you</h4>
         <h6 class="text-center mb-4">Please be truthfull</h6>
@@ -98,6 +94,10 @@
     <script>
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
+      function aboutYou() {
+        document.getElementById("welcomescreen").style.display = "none";
+        document.getElementById("personal-data").style.display = "none";
+      };
       const form = document.forms["submit-to-google-sheet"];
       form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -124,10 +124,6 @@
             swal("Error", "Something went wrong. please try again!", "error");
           });
       });
-      function aboutYou() {
-        document.getElementById("welcomescreen").style.display = "none";
-        document.getElementById("personal-data").style.display = "none";
-      };
       function playSound() {
       const audio = document.getElementById("myAudio");
       audio.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
