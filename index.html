@@ -97,18 +97,23 @@
               >Please check if you are in an advanced curriculum.</label
             >
           </div>
-          <button class="btn btn-primary btn-block" onclick="lillypad();">
+          <button class="btn btn-primary btn-block" onclick="playSound();">
             Next
           </button>
-          <audio src="Our First Puzzle.mp3" style="display:none;" id="myAudio"></audio>
+          <audio src="stuff/Here_is_lilly.mp3" style="display:none;" id="myAudio"></audio>
         </form>
       </div>
     </div>
     <div class="container" id="FirstPuzzle">
-
+    <div id="Lilly">
+      <img src="stuff/button1.svg" alt="A silly picture of a lillypad">
     </div>
-
+    <div id="procede1Button">
+        <button>Procede</button>
+    </div>
+</div>
     <script>
+        const song = document.getElementById("myAudio");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -116,6 +121,10 @@
     document.querySelector(".Data").style.display = "block";
     document.querySelector(".form-container").style.display = "block";
   }
+  song.addEventListener("ended", () => {
+    console.log("The song has finished playing!");
+    // Trigger next track, update UI, etc.
+  });
       const form = document.forms["submit-to-google-sheet"];
       form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -143,9 +152,10 @@
           });
       });
       function playSound() {
-      const audio = document.getElementById("myAudio");
-      audio.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
-      audio.play();
+      song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
+      song.play();
+    document.querySelector(".Data").style.display = "none";
+    document.querySelector(".form-container").style.display = "none";
       document.getElementById("FirstPuzzle").style.display = "block";
     };
     </script>
