@@ -56,8 +56,6 @@
       #LillyPic {
         max-width: 500px;
         margin: 50px auto 0;
-        padding: 20px;
-        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         background-color: #fff;
         align: center;
         text-align: center;
@@ -132,6 +130,7 @@
       </div>
     </div>
     <div class="container" id="FirstPuzzle" style="display: none;">
+    <h1 class="btn btn-primary btn-block">Our First Puzzle</h1>
     <div id="Lilly">
       <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic">
     </div>
@@ -181,8 +180,8 @@
       function playSound() {
       song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
       song.play();
-    document.querySelector(".Data").style.display = "none";
-    document.querySelector(".form-container").style.display = "none";
+      document.querySelector(".Data").style.display = "none";
+      document.querySelector(".form-container").style.display = "none";
       document.getElementById("FirstPuzzle").style.display = "block";
     };
     </script>
