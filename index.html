@@ -147,9 +147,6 @@
     document.querySelector(".Data").style.display = "block";
     document.querySelector(".form-container").style.display = "block";
   }
-  song.addEventListener("ended", () => {
-    document.querySelector("LillyPic").style.display = "block";
-  });
       const form = document.forms["submit-to-google-sheet"];
       form.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -183,6 +180,9 @@
       document.querySelector(".form-container").style.display = "none";
       document.getElementById("FirstPuzzle").style.display = "block";
     };
+  song.addEventListener("ended", () => {
+    document.querySelector("LillyPic").style.display = "block";
+  });
     </script>
   </body>
 </html>
