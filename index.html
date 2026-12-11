@@ -133,6 +133,7 @@
     <h1 class="text-center mb-4">Our First Puzzle</h1>
     <div id="Lilly" class="container mb-4">
       <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic"  style="display: none;">
+      <audio src="stuff/Lilly_is.mp3" style="display:none;" id="LillyIs"></audio>
     </div>
     <div id="procede1Button">
         <button style="display: none;" id="procede1">Procede</button>
@@ -181,7 +182,9 @@
       document.getElementById("FirstPuzzle").style.display = "block";
     };
   song.addEventListener("ended", () => {
-    document.querySelector("LillyPic").style.display = "block";
+    document.getElementById("LillyPic").style.display = "block";
+    LillyIs.currentTime = 0;
+    LillyIs.play();
   });
     </script>
   </body>
