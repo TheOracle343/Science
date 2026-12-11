@@ -129,17 +129,17 @@
         </form>
       </div>
     </div>
-    <div class="container" id="FirstPuzzle" style="display: none;">
+    <div class="container" id="FirstPuzzle">
     <h1 class="text-center mb-4">Our First Puzzle</h1>
     <div id="Lilly" class="container mb-4">
-      <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic">
+      <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic"  style="display: none;">
     </div>
     <div id="procede1Button">
-        <button>Procede</button>
+        <button style="display: none;" id="procede1">Procede</button>
     </div>
 </div>
     <script>
-        const song = document.getElementById("myAudio");
+        const song = document.getElementById("stuff/Here_is_lilly.mp3");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -148,8 +148,7 @@
     document.querySelector(".form-container").style.display = "block";
   }
   song.addEventListener("ended", () => {
-    console.log("The song has finished playing!");
-    // Trigger next track, update UI, etc.
+    document.querySelector("LillyPic").style.display = "block";
   });
       const form = document.forms["submit-to-google-sheet"];
       form.addEventListener("submit", (e) => {
