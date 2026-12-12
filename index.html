@@ -127,15 +127,15 @@
           </button>
           <audio src="stuff/Here_is_lilly.mp3" style="display:none;" id="myAudio"></audio>
           <div class="container" id="FirstPuzzle" style="display: none;">
-    <h1 class="text-center mb-4">Our First Puzzle</h1>
-    <div id="Lilly" class="container mb-4">
-      <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic"  style="display: none;">
-      <audio src="stuff/Lilly_is.mp3" style="display:none;" id="LillyIs"></audio>
-    </div>
-    <div id="procede1Button">
-        <button style="display: none;" id="procede1">Procede</button>
-    </div>
-</div>
+            <h1 class="text-center mb-4">Our First Puzzle</h1>
+            <div id="Lilly" class="container mb-4">
+              <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic"  style="display: none;">
+              <audio src="stuff/Lilly_is.mp3" style="display:none;" id="LillyIs"></audio>
+            </div>
+            <div id="procede1Button">
+              <button style="display: none;" id="procede1">Procede</button>
+            </div>
+         </div>
         </form>
       </div>
     </div>
@@ -178,7 +178,6 @@
       function playSound() {
       song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
       song.play();
-      document.querySelector(".Data").style.display = "none";
       document.querySelector(".form-container").style.display = "none";
       document.getElementById("FirstPuzzle").style.display = "block";
     };
