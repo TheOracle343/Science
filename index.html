@@ -126,10 +126,7 @@
             Next
           </button>
           <audio src="stuff/Here_is_lilly.mp3" style="display:none;" id="myAudio"></audio>
-        </form>
-      </div>
-    </div>
-    <div class="container" id="FirstPuzzle" style="display: none;">
+          <div class="container" id="FirstPuzzle" style="display: none;">
     <h1 class="text-center mb-4">Our First Puzzle</h1>
     <div id="Lilly" class="container mb-4">
       <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic"  style="display: none;">
@@ -139,8 +136,12 @@
         <button style="display: none;" id="procede1">Procede</button>
     </div>
 </div>
+        </form>
+      </div>
+    </div>
     <script>
         const song = document.getElementById("myAudio");
+        const Lillyis = document.getElementById("LillyIs");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -183,8 +184,11 @@
     };
   song.addEventListener("ended", () => {
     document.getElementById("LillyPic").style.display = "block";
-    LillyIs.currentTime = 0;
-    LillyIs.play();
+    Lillyis.currentTime = 0;
+    Lillyis.play();
+  });
+    Lillyis.addEventListener("ended", () => {
+    document.getElementById("procede1").style.display = "block";
   });
     </script>
   </body>
