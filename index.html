@@ -180,7 +180,7 @@
       function playSound() {
       song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
       song.play();
-      document.querySelector(".form-container").style.display = "none";
+      document.getElementById("form").style.display = "none";
       document.getElementById("FirstPuzzle").style.display = "block";
     };
   song.addEventListener("ended", () => {
