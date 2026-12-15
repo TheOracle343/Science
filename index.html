@@ -70,12 +70,12 @@
       <p class="text-center mb-4">A simple space dedicated to the art of deduction. Whether you're a seasoned problem-solver or just looking to wake up your brain, jump in and test your wits</p>
       <button onclick="aboutYou();" style="text-align: center;">Let's get started!</button>
     </div>
+          <form id="submit-to-google-sheet">
     <div class="Data" id="personal-data" style="display: none;">
       <div class="form-container">
         <div id="form">
           <h4 class="text-center mb-4">About you</h4>
           <h6 class="text-center mb-4">Please be truthfull</h6>
-          <form id="submit-to-google-sheet">
             <div class="form-group">
               <label for="name">Name:</label>
               <input
@@ -129,18 +129,47 @@
           </div>
       </div>
           <audio src="stuff/Here_is_lilly.mp3" style="display:none;" id="myAudio"></audio>
-         <div style="display:none;" id="FirstPuzzle">
+      </div>
+      <div style="display:none;" id="FirstPuzzle">
           <h1>Our First Puzzle</h1>
           <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic"  style="display: none;">
           <audio src="stuff/Lilly_is.mp3" style="display:none;" id="LillyIs"></audio>
+          <div class="form-group" id="lilanr" style="display:none;">
+              <label for="lilly">Name:</label>
+              <input
+                class="form-control"
+                type="text"
+                name="lilly_anr"
+                id="lilly_anr"
+                placeholder="#"
+                required
+              />
+            </div>
+          <button style="display: none;" id="procede1" onclick="newyork();">Procede</button>
+         </div>
+         <audio src="stuff/ParkIntro.mp3" style="display:none;" id="Park1"></audio>
+         <div style="display:none;" id="SecondPuzzle">
+          <h1>The Second Puzzle</h1>
+          <img src="stuff/park.svg" alt="An image reading a simple line of text" id="LillyPic"  style="display: none;">
+          <audio src="stuff/ParkRest.mp3" style="display:none;" id="Park2"></audio>
+          <div class="form-group" id="nyasr" style="display: none;">
+              <label for="lilly">Name:</label>
+              <input
+                class="form-control"
+                type="text"
+                name="lilly_anr"
+                id="lilly_anr"
+                placeholder="#"
+                required
+              />
+            </div>
           <button style="display: none;" id="procede1">Procede</button>
          </div>
-        </form>
-      </div>
-    </div>
+    </form>
     <script>
         const song = document.getElementById("myAudio");
         const Lillyis = document.getElementById("LillyIs");
+        const park1 = document.getElementById("Park1");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -148,11 +177,17 @@
     document.querySelector(".Data").style.display = "block";
     document.querySelector(".form-container").style.display = "block";
   }
+  function newyork() {
+      document.getElementById("FirstPuzzle").style.display = "none";
+      document.getElementById("SecondPuzzle").style.display = "block";
+      park1.currentTime = 0;
+      park1.play();
+  }
       const form = document.forms["submit-to-google-sheet"];
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         var formData = new FormData(form);
-        var ex = document.getElementById("ex").checked;
+        var ex = document.getElementById("lilly_anr").checked;
         var age = document.getElementById("age").checked;
 
         if (age) {
@@ -160,10 +195,10 @@
         } else {
           formData.append("age", "No");
         }
-        if (ex) {
-          formData.append("ex", "Yes");
+        if (ex != 19) {
+          formData.append("lilly_anr", "Yes");
         } else {
-          formData.append("ex", "No");
+          formData.append("lilly_anr", "No");
         }
 
         fetch(scriptURL, { method: "POST", body: formData })
@@ -178,6 +213,7 @@
       song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
       song.play();
       document.getElementById("form").style.display = "none";
+      document.getElementById("personal-data").style.display = "none";
       document.getElementById("FirstPuzzle").style.display = "block";
     };
   song.addEventListener("ended", () => {
@@ -186,6 +222,7 @@
     Lillyis.play();
   });
     Lillyis.addEventListener("ended", () => {
+    document.getElementById("lilanr").style.display = "block";
     document.getElementById("procede1").style.display = "block";
   });
     </script>
