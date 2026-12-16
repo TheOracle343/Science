@@ -146,17 +146,47 @@
           <h1>The Second Puzzle</h1>
           <img src="stuff/park.svg" alt="An image reading a simple line of text" id="nyPic"  style="display: none;">
           <div class="form-group" id="nyasr" style="display: none;">
-              <label for="ny">Name:</label>
               <input
                 class="form-control"
                 type="text"
                 name="ny"
                 id="ny"
-                placeholder="The quick fox..."
+                placeholder="The quick brown fox..."
                 required
               />
             </div>
-          <button type="button" style="display: none;" id="procede2">Procede</button>
+          <button type="button" style="display: none;" id="procede2" onclick="survive();">Procede</button>
+         </div>
+          <audio src="stuff/Survive.mp3" style="display:none;" id="Survive"></audio>
+         <div style="display:none;" id="ThirdPuzzle">
+          <h1>The Third Puzzle</h1>
+          <div class="form-group" id="surviveanr" style="display: none;">
+              <input
+                class="form-control"
+                type="text"
+                name="survive"
+                id="survive"
+                placeholder="The quick brown fox..."
+                required
+              />
+            </div>
+          <button type="button" style="display: none;" id="procede3" onclick="bus();">Procede</button>
+         </div>
+            <audio src="stuff/Bus.mp3" style="display:none;" id="buss"></audio>
+         <div style="display:none;" id="FinalPuzzle">
+          <h1>The Final Puzzle</h1>
+          <div class="form-group" id="bussanr" style="display: none;">
+              <input
+                class="form-control"
+                type="text"
+                name="bus"
+                id="bus"
+                placeholder="The quick brown fox..."
+                required
+              />
+            </div>
+          <button type="submit" style="display: none;">Finish!</button>
+           <p>Once you press the button, please wait for 30 seconds before pressing it again, as it takes some time to submit</p>
          </div>
     </form>
     <script>
@@ -166,6 +196,10 @@
       const nyPic = document.getElementById("nyPic");
       const nyands = document.getElementById("nyasr");
       const procede2 = document.getElementById("procede2");
+      const survive = document.getElementById("Survive");
+      const procede3 = document.getElementById("procede3");
+      const buss = document.getElementById("buss");
+      const bussanr = document.getElementById("bussanr");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -185,6 +219,28 @@
       park1.play();
       }
   }
+      function survive() {
+        const q7 = document.getElementById("ny").value;
+      if (!q7) {
+          alert("Please insert data into the box")
+        } else  {
+      document.getElementById("SecondPuzzle").style.display = "none";
+      document.getElementById("ThirdPuzzle").style.display = "block";
+      survive.currentTime = 0;
+      survive.play();
+      }
+      }
+      function bus() {
+        const q8 = document.getElementById("bus").value;
+      if (!q8) {
+          alert("Please insert data into the box")
+        } else  {
+      document.getElementById("ThirdPuzzle").style.display = "none";
+      document.getElementById("FinalPuzzle").style.display = "block";
+      buss.currentTime = 0;
+      buss.play();
+      }
+      }
       const form = document.forms["submit-to-google-sheet"];
       form.addEventListener("submit", (e) => {
         e.preventDefault();
