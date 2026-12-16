@@ -129,7 +129,6 @@
           <img src="stuff/button1.svg" alt="A silly picture of a lillypad" id="LillyPic"  style="display: none;">
           <audio src="stuff/Lilly_is.mp3" style="display:none;" id="LillyIs"></audio>
           <div class="form-group" id="lilanr" style="display:none;">
-              <label for="lilly">Name:</label>
               <input
                 class="form-control"
                 type="text"
@@ -156,6 +155,7 @@
               />
             </div>
           <button type="button" style="display: none;" id="procede2" onclick="surviveB();">Procede</button>
+           <button type="button" style="display: none;" id="reread" onclick="newyork2();">Procede</button>
          </div>
           <audio src="stuff/Survive.wav" style="display:none;" id="Survive"></audio>
          <div style="display:none;" id="ThirdPuzzle">
@@ -215,6 +215,24 @@
         } else  {
       document.getElementById("FirstPuzzle").style.display = "none";
       document.getElementById("SecondPuzzle").style.display = "block";
+      park1.currentTime = 0;
+      park1.play();
+      }
+  }
+      function newyork2() {
+      nyands.style.display = "none";
+      procede2.style.display = "none";
+      document.getElementById("reread").style.display = "none";
+      nyPic.style.display = "block";
+    setTimeout(() => {
+      const q6 = document.getElementById("ny").value;
+      nyPic.style.display = "none";
+      nyands.style.display = "block";
+      procede2.style.display = "block";
+        if (!q1 || !q2 || !q3 || !q4) {
+          alert("Please insert data into all of the boxes")
+        }
+}, 5000); // 3000 milliseconds = 3 seconds
       park1.currentTime = 0;
       park1.play();
       }
