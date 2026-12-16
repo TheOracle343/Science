@@ -174,10 +174,16 @@
     document.querySelector(".form-container").style.display = "block";
   }
   function newyork() {
+    
+      const q5 = document.getElementById("lilly").value;
+      if (!q5) {
+          alert("Please insert data into the box")
+        } else  {
       document.getElementById("FirstPuzzle").style.display = "none";
       document.getElementById("SecondPuzzle").style.display = "block";
       park1.currentTime = 0;
       park1.play();
+      }
   }
       const form = document.forms["submit-to-google-sheet"];
       form.addEventListener("submit", (e) => {
@@ -226,13 +232,8 @@
     Lillyis.play();
   });
     Lillyis.addEventListener("ended", () => {
-      const q5 = document.getElementById("lilly").value;
-      if (!q5) {
-          alert("Please insert data into the box")
-        } else  {
     document.getElementById("lilanr").style.display = "block";
     document.getElementById("procede1").style.display = "block";
-      }
   });
       park1.addEventListener("ended", () => {
     document.getElementById("nypic").style.display = "block";
