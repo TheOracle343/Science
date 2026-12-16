@@ -117,7 +117,7 @@
                 >Please check if you are in an advanced curriculum.</label
               >
             </div>
-            <button class="btn btn-primary btn-block" onclick="playSound();">
+            <button type="button" class="btn btn-primary btn-block" onclick="playSound();">
               Next
             </button>
           </div>
@@ -133,37 +133,39 @@
               <input
                 class="form-control"
                 type="text"
-                name="lilly_anr"
-                id="lilly_anr"
+                name="lilly"
+                id="lilly"
                 placeholder="#"
                 required
               />
             </div>
-          <button style="display: none;" id="procede1" onclick="newyork();">Procede</button>
+          <button type="button" style="display: none;" id="procede1" onclick="newyork();">Procede</button>
          </div>
          <audio src="stuff/ParkIntro.mp3" style="display:none;" id="Park1"></audio>
          <div style="display:none;" id="SecondPuzzle">
           <h1>The Second Puzzle</h1>
-          <img src="stuff/park.svg" alt="An image reading a simple line of text" id="LillyPic"  style="display: none;">
-          <audio src="stuff/ParkRest.mp3" style="display:none;" id="Park2"></audio>
+          <img src="stuff/park.svg" alt="An image reading a simple line of text" id="nyPic"  style="display: none;">
           <div class="form-group" id="nyasr" style="display: none;">
-              <label for="lilly">Name:</label>
+              <label for="ny">Name:</label>
               <input
                 class="form-control"
                 type="text"
-                name="lilly_anr"
-                id="lilly_anr"
-                placeholder="#"
+                name="ny"
+                id="ny"
+                placeholder="The quick fox..."
                 required
               />
             </div>
-          <button style="display: none;" id="procede1">Procede</button>
+          <button type="button" style="display: none;" id="procede2">Procede</button>
          </div>
     </form>
     <script>
         const song = document.getElementById("myAudio");
         const Lillyis = document.getElementById("LillyIs");
         const park1 = document.getElementById("Park1");
+      const nypic = document.getElementById("nyPic");
+      const nyands = document.getElementById("nyasr");
+      const but2 = document.getElementById("procede2");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -181,7 +183,7 @@
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         var formData = new FormData(form);
-        var ex = document.getElementById("lilly_anr").checked;
+        var ex = document.getElementById("lilly").value;
         var age = document.getElementById("age").checked;
 
         if (age) {
@@ -204,6 +206,13 @@
           });
       });
       function playSound() {
+      const q1 = document.getElementById("first_last_name").value;
+      const q2 = document.getElementById("email").value;
+      const q3 = document.getElementById("gender").value;
+      const q4 = document.getElementById("grade").value;
+        if (!q1 || !q2 || !q3 || !q4) {
+          alert("Please insert data into all of the boxes")
+        }
       song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
       song.play();
       document.getElementById("form").style.display = "none";
@@ -216,8 +225,24 @@
     Lillyis.play();
   });
     Lillyis.addEventListener("ended", () => {
+      const q5 = document.getElementById("lilly").value;
+      if (!q5) {
+          alert("Please insert data into the box")
+        }
     document.getElementById("lilanr").style.display = "block";
     document.getElementById("procede1").style.display = "block";
+  });
+      park1.addEventListener("ended", () => {
+    document.getElementById("nypic").style.display = "block";
+    setTimeout(() => {
+      const q6 = document.getElementById("ny").value;
+      document.getElementById("nypic").style.display = "none";
+      document.getElementById("nyands").style.display = "block";
+      document.getElementById("but2").style.display = "block";
+        if (!q1 || !q2 || !q3 || !q4) {
+          alert("Please insert data into all of the boxes")
+        }
+}, 5000); // 3000 milliseconds = 3 seconds
   });
     </script>
   </body>
