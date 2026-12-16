@@ -143,7 +143,6 @@
          <audio src="stuff/ParkIntro.mp3" style="display:none;" id="Park1"></audio>
          <div style="display:none;" id="SecondPuzzle">
           <h1>The Second Puzzle</h1>
-           <audio src="stuff/Park1.mp3" style="display:none;" id="Park1"></audio>
           <img src="stuff/park.svg" alt="An image reading a simple line of text" id="nyPic"  style="display: none;">
           <div class="form-group" id="nyasr" style="display: none;">
               <input
@@ -216,7 +215,7 @@
         } else  {
       document.getElementById("FirstPuzzle").style.display = "none";
       document.getElementById("SecondPuzzle").style.display = "block";
-      .currentTime = 0;
+      park1.currentTime = 0;
       park1.play();
       }
   }
