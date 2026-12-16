@@ -212,12 +212,13 @@
       const q4 = document.getElementById("grade").value;
         if (!q1 || !q2 || !q3 || !q4) {
           alert("Please insert data into all of the boxes")
-        }
+        } else {
       song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
       song.play();
       document.getElementById("form").style.display = "none";
       document.getElementById("personal-data").style.display = "none";
       document.getElementById("FirstPuzzle").style.display = "block";
+        }
     };
   song.addEventListener("ended", () => {
     document.getElementById("LillyPic").style.display = "block";
@@ -228,9 +229,10 @@
       const q5 = document.getElementById("lilly").value;
       if (!q5) {
           alert("Please insert data into the box")
-        }
+        } else  {
     document.getElementById("lilanr").style.display = "block";
     document.getElementById("procede1").style.display = "block";
+      }
   });
       park1.addEventListener("ended", () => {
     document.getElementById("nypic").style.display = "block";
