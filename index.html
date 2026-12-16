@@ -172,6 +172,8 @@
               />
             </div>
           <button type="button" style="display: none;" id="procede3" onclick="busA();">Procede</button>
+           <button type="button" style="display: none;" id="reread3" onclick="surviveA.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
+      surviveA.play(); document.getElementById('reread3').disabled = true;">Reread</button>
          </div>
             <audio src="stuff/Bus.mp3" style="display:none;" id="buss"></audio>
          <div style="display:none;" id="FinalPuzzle">
