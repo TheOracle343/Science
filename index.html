@@ -196,7 +196,7 @@
       const nyPic = document.getElementById("nyPic");
       const nyands = document.getElementById("nyasr");
       const procede2 = document.getElementById("procede2");
-      const survive = document.getElementById("Survive");
+      const surviveA = document.getElementById("Survive");
       const procede3 = document.getElementById("procede3");
       const buss = document.getElementById("buss");
       const bussanr = document.getElementById("bussanr");
@@ -226,8 +226,8 @@
         } else  {
       document.getElementById("SecondPuzzle").style.display = "none";
       document.getElementById("ThirdPuzzle").style.display = "block";
-      survive.currentTime = 0;
-      survive.play();
+      surviveA.currentTime = 0;
+      surviveA.play();
       }
       }
       function bus() {
@@ -290,6 +290,10 @@
     Lillyis.addEventListener("ended", () => {
     document.getElementById("lilanr").style.display = "block";
     document.getElementById("procede1").style.display = "block";
+  });
+      surviveA.addEventListener("ended", () => {
+    document.getElementById("surviveanr").style.display = "block";
+    document.getElementById("procede3").style.display = "block";
   });
       park1.addEventListener("ended", () => {
     nyPic.style.display = "block";
