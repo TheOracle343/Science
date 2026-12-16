@@ -138,7 +138,9 @@
                 required
               />
             </div>
-          <button type="button" style="display: none;" id="procede1" onclick="newyork();">Procede</button>
+          <button type="button" style="display: none;" id="procede1" onclick="newyork();">
+           <button type="button" style="display: none;" id="reread" onclick="song.currentTime = 0; // Rewinds to start so rapid clicks replay immediately
+      song.play(); document.getElementById('reread').disabled = true;">Reread</button>
          </div>
          <audio src="stuff/ParkIntro.mp3" style="display:none;" id="Park1"></audio>
          <div style="display:none;" id="SecondPuzzle">
@@ -313,6 +315,7 @@
       nyPic.style.display = "none";
       nyands.style.display = "block";
       procede2.style.display = "block";
+      document.getElementById("reread").style.display = "block";
         if (!q1 || !q2 || !q3 || !q4) {
           alert("Please insert data into all of the boxes")
         }
