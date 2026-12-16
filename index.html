@@ -163,9 +163,9 @@
         const song = document.getElementById("myAudio");
         const Lillyis = document.getElementById("LillyIs");
         const park1 = document.getElementById("Park1");
-      const nypic = document.getElementById("nyPic");
+      const nyPic = document.getElementById("nyPic");
       const nyands = document.getElementById("nyasr");
-      const but2 = document.getElementById("procede2");
+      const procede2 = document.getElementById("procede2");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -236,12 +236,12 @@
     document.getElementById("procede1").style.display = "block";
   });
       park1.addEventListener("ended", () => {
-    document.getElementById("nypic").style.display = "block";
+    nyPic.style.display = "block";
     setTimeout(() => {
       const q6 = document.getElementById("ny").value;
-      document.getElementById("nypic").style.display = "none";
-      document.getElementById("nyands").style.display = "block";
-      document.getElementById("but2").style.display = "block";
+      nyPic.style.display = "none";
+      nyands.style.display = "block";
+      procede2.style.display = "block";
         if (!q1 || !q2 || !q3 || !q4) {
           alert("Please insert data into all of the boxes")
         }
