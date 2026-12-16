@@ -185,8 +185,8 @@
                 required
               />
             </div>
-          <button type="submit" style="display: none;">Finish!</button>
-           <p>Once you press the button, please wait for 30 seconds before pressing it again, as it takes some time to submit</p>
+          <button type="submit" style="display: none;" id="end">Finish!</button>
+           <p style="display: none;" id="disclamer">Once you press the button, please wait for 30 seconds before pressing it again, as it takes some time to submit</p>
          </div>
     </form>
     <script>
@@ -199,7 +199,7 @@
       const surviveA = document.getElementById("Survive");
       const procede3 = document.getElementById("procede3");
       const buss = document.getElementById("buss");
-      const bussanr = document.getElementById("bussanr");
+      const endr = document.getElementById("end");
       const scriptURL =                       
       "https://script.google.com/macros/s/AKfycbw3WFndI5TXRubLfDryuZ7N57yVc9C_2GZTMe5tzfGa0iKcYNu7bJ-Z3o9m3-PrUX2S2A/exec";
   function aboutYou() {
@@ -317,6 +317,12 @@
           alert("Please insert data into all of the boxes")
         }
 }, 5000); // 3000 milliseconds = 3 seconds
+  });
+      buss.addEventListener("ended", () => {
+      const bussanr = document.getElementById("bussanr");
+      bussanr.style.display = "block"
+      document.getElementById("disclamer").style.display = "block";
+      document.getElementById("end").style.display = "block";
   });
     </script>
   </body>
